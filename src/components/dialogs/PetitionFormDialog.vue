@@ -7,6 +7,7 @@
       })
     "
     :aria-label="$t('ariaLabel.petitionFormDialog.dialog')"
+    :disable-close="saving"
   >
     <template #content>
       <PetitionForm
@@ -21,20 +22,28 @@
     <template #actions>
       <v-btn
         v-if="!petition"
+        :loading="saving"
         color="primary"
         :disabled="!isFormValid"
         :aria-label="$t('ariaLabel.petitionFormDialog.submit')"
         @click="create"
       >
+        <template #loader>
+          <ClockWorkLoader height="32" width="32"></ClockWorkLoader>
+        </template>
         {{ $t('actions.submit') }}
       </v-btn>
       <v-btn
         v-else
+        :loading="saving"
         color="primary"
         :disabled="!isFormValid"
         :aria-label="$t('ariaLabel.petitionFormDialog.save')"
         @click="update"
       >
+        <template #loader>
+          <ClockWorkLoader height="32" width="32"></ClockWorkLoader>
+        </template>
         {{ $t('actions.save') }}
       </v-btn>
     </template>
@@ -50,6 +59,7 @@ import PetitionForm from '@/components/forms/PetitionForm.vue';
 import CustomDialog from '@/components/dialogs/base/CustomDialog.vue';
 import ContentApiService from '@/services/contentApiService';
 import Petition from '@/models/Petition';
+import ClockWorkLoader from '@/icons/ClockWorkLoader.vue';
 
 const props = defineProps({
   petition: {
@@ -64,6 +74,7 @@ const store = useStore();
 const { t } = useI18n();
 const petitionFormRef = ref(null);
 const model = defineModel({ type: Boolean, default: false });
+const saving = ref(false);
 
 const isFormValid = computed(() => petitionFormRef.value?.isAllValid || false);
 
@@ -83,6 +94,7 @@ watch(model, (isOpen) => {
 const create = async () => {
   if (isFormValid.value) {
     const formData = petitionFormRef.value.formData;
+    saving.value = true;
     try {
       // Use the Petition model's toBackendFormat method for proper date formatting
       const dataToSend = formData.toBackendFormat();
@@ -94,6 +106,7 @@ const create = async () => {
         message: t('errors.petitionFormDialog.submission'),
       });
     } finally {
+      saving.value = false;
       closeDialog();
     }
   }
@@ -106,6 +119,7 @@ const update = async () => {
       if (!isSupervisor.value) {
         throw new Error('Only supervisors can edit petitions.');
       }
+      saving.value = true;
       // Use the Petition model's toBackendFormat method for proper date formatting
       const dataToSend = formData.toBackendFormat();
       // Compare against snapshot taken when the dialog opened
@@ -137,6 +151,7 @@ const update = async () => {
         message: t('errors.petitionFormDialog.saving'),
       });
     } finally {
+      saving.value = false;
       closeDialog();
     }
   }
