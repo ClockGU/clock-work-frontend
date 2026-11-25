@@ -1,5 +1,5 @@
 <template>
-  <CustomDialog :title="$t('actions.requestChange')">
+  <CustomDialog :disable-close="saving" :title="$t('actions.requestChange')">
     <template #content>
       <v-card-text>
         <p
@@ -65,8 +65,16 @@
     </template>
 
     <template #actions>
-      <v-btn :disabled="!isValid" color="primary" @click="handleRevision">
+      <v-btn
+        :loading="saving"
+        :disabled="!isValid"
+        color="primary"
+        @click="handleRevision"
+      >
         {{ $t('actions.send') }}
+        <template #loader>
+          <ClockWorkLoader height="32" width="32"></ClockWorkLoader>
+        </template>
       </v-btn>
     </template>
 
@@ -90,6 +98,7 @@ import { isStudent, isClerk, isApprover } from '@/utils/roleUtils';
 import ContentApiService from '@/services/contentApiService.js';
 import CustomDialog from '@/components/dialogs/base/CustomDialog.vue';
 import Petition from '@/models/Petition';
+import ClockWorkLoader from '@/icons/ClockWorkLoader.vue';
 
 const props = defineProps({
   petition: {
@@ -103,6 +112,7 @@ const emit = defineEmits(['close', 'refresh']);
 const store = useStore();
 const { t } = useI18n();
 const route = useRoute();
+const saving = ref(false);
 
 const icons = { mdiEmailOutline, mdiMessageTextOutline, mdiAccountOutline };
 const studentSubjects = [
@@ -224,6 +234,7 @@ const handleStudentRevision = async () => {
   }
 };
 const handleRevision = async () => {
+  saving.value = true;
   if (isApprover.value) {
     await handleApproverRevision();
   } else if (isClerk.value) {
@@ -237,6 +248,7 @@ const handleRevision = async () => {
   }
   reportSubject.value = '';
   reportText.value = '';
+  saving.value = false;
   emit('close');
   emit('refresh', { type: 'update', data: props.petition });
 };
