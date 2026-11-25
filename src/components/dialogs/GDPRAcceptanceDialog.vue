@@ -1,5 +1,9 @@
 <template>
-  <CustomDialog v-model="model" :title="$t('gdprAcceptanceDialog.title')">
+  <CustomDialog
+    v-model="model"
+    :disable-close="isSaving"
+    :title="$t('gdprAcceptanceDialog.title')"
+  >
     <template #content>
       <v-container class="text-body-1 pa-4 mt-4">
         <p class="mt-4 ml-2">
