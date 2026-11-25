@@ -22,6 +22,7 @@
 
         <!-- Close Button -->
         <v-btn
+          :disabled="disableClose"
           icon
           variant="text"
           class="text-grey-darken-2"
@@ -36,11 +37,15 @@
       <v-divider class="my-0" />
       <!-- Main Content Slot -->
       <v-card-text class="px-6">
-        <slot name="content" :events="{ close: handleClose }"></slot>
+        <slot
+          name="content"
+          :events="{ close: handleClose, disableClose: disableClose }"
+        ></slot>
       </v-card-text>
       <!-- Actions Slot -->
       <v-card-actions class="pa-4">
         <v-btn
+          :disabled="disableClose"
           color="grey-darken-1"
           variant="text"
           :aria-label="$t('actions.cancel')"
@@ -77,6 +82,11 @@ const props = defineProps({
   customClose: {
     type: Function,
     required: false,
+  },
+  disableClose: {
+    type: Boolean,
+    required: false,
+    default: false,
   },
 });
 
