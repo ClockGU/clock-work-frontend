@@ -60,6 +60,8 @@
                 size="large"
                 class="px-10"
                 @click="handleRejection"
+                :disabled="isHandling.approval"
+                :loading="isHandling.rejection"
                 :aria-label="$t('actions.reject')"
               >
                 {{ $t('actions.reject') }}
@@ -68,6 +70,7 @@
                 color="warning"
                 size="large"
                 class="px-8"
+                :disabled="isHandling.rejection || isHandling.approval"
                 @click="showPetitionRevisionDialog = true"
                 :aria-label="$t('actions.requestChange')"
               >
@@ -78,6 +81,8 @@
                 size="large"
                 class="px-10"
                 @click="handleApproval"
+                :disabled="isHandling.rejection"
+                :loading="isHandling.approval"
                 :aria-label="$t('actions.approve')"
               >
                 {{ $t('actions.approve') }}
@@ -134,6 +139,7 @@ const petition = ref(null);
 const isLoading = ref(true);
 const actionCompleted = ref(false);
 const showPetitionRevisionDialog = ref(false);
+const isHandling = ref({ approval: false, rejection: false });
 
 const headerMessage = computed(() =>
   actionCompleted.value
@@ -173,7 +179,7 @@ const fetchPetition = async () => {
 
 const handleApproval = async () => {
   try {
-    isLoading.value = true;
+    isHandling.value.approval = true;
     await ContentApiService.patch(
       `/approver/${budgetPositionId}/${signature}`,
       {
@@ -194,13 +200,13 @@ const handleApproval = async () => {
       message: errorMessage,
     });
   } finally {
-    isLoading.value = false;
+    isLoading.value.approval = false;
   }
 };
 
 const handleRejection = async () => {
   try {
-    isLoading.value = true;
+    isHandling.value.rejection = true;
     await ContentApiService.patch(
       `/approver/${budgetPositionId}/${signature}`,
       {
@@ -222,7 +228,7 @@ const handleRejection = async () => {
       message: errorMessage,
     });
   } finally {
-    isLoading.value = false;
+    isHandling.value.rejection = false;
   }
 };
 
