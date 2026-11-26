@@ -28,6 +28,9 @@
         :loading="isSaving"
         @click="agreeToPrivacyPolicy"
       >
+        <template #loader>
+          <ClockWorkLoader height="32" width="32"></ClockWorkLoader>
+        </template>
         {{ $t('actions.complete') }}
       </v-btn>
     </template>
@@ -39,6 +42,7 @@ import CustomDialog from '@/components/dialogs/base/CustomDialog.vue';
 import { computed, ref, watch } from 'vue';
 import { useStore } from 'vuex';
 import { useI18n } from 'vue-i18n';
+import ClockWorkLoader from '@/icons/ClockWorkLoader.vue';
 
 const store = useStore();
 const { t } = useI18n();
