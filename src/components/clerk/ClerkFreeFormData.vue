@@ -17,6 +17,7 @@
         v-if="petition"
         :petition="petition"
         :revision-disabled="revisionDisabled"
+        :deletion-disabled="deletionDisabled"
         @close="emit('close')"
         @refresh="handleRefresh"
       />
@@ -40,6 +41,10 @@ const props = defineProps({
     required: true,
   },
   revisionDisabled: {
+    type: Boolean,
+    default: false,
+  },
+  deletionDisabled: {
     type: Boolean,
     default: false,
   },

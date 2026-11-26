@@ -11,6 +11,7 @@
             style="overflow-y: auto"
             :petition="petition"
             :revision-disabled="disabledRevisionButton"
+            :deletion-disabled="isApproving"
             @close="emit('close')"
             @refresh="handleRefresh"
           />
@@ -37,8 +38,12 @@
           size="large"
           class="px-10"
           :disabled="disabledApproveButton"
+          :loading="isApproving"
           @click="approve"
         >
+          <template #loader>
+            <ClockWorkLoader height="32" width="32"></ClockWorkLoader>
+          </template>
           {{
             petition && petition.status === PETITION_STATUS.AWAITING_SIGNATURE
               ? $t('actions.finishProcess')
@@ -66,6 +71,7 @@ import PrevEmploymentTable from '@/components/tables/PrevEmploymentTable.vue';
 import { useStore } from 'vuex';
 import ContentApiService from '@/services/contentApiService';
 import { useI18n } from 'vue-i18n';
+import ClockWorkLoader from '@/icons/ClockWorkLoader.vue';
 
 const props = defineProps({
   petition: {
@@ -90,13 +96,15 @@ const disabledApproveButton = computed(
 
 const disabledRevisionButton = computed(
   () =>
-    !props.petition || props.petition.status !== PETITION_STATUS.CLERK_ACTION || isApproving.value
+    !props.petition ||
+    props.petition.status !== PETITION_STATUS.CLERK_ACTION ||
+    isApproving.value
 );
 
 const approve = () => {
-  try{
+  try {
     isApproving.value = true;
-  if (props.petition?.id) emit('approve', props.petition.id);
+    if (props.petition?.id) emit('approve', props.petition.id);
   } finally {
     isApproving.value = false;
   }

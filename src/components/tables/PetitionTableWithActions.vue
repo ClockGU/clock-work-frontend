@@ -68,6 +68,7 @@
               :roles="[Roles.SUPERVISOR, Roles.CLERK]"
               :icon="icons.mdiTrashCan"
               :tooltip="$t('actions.delete')"
+              :disabled="deletionDisabled"
               @click="showDeleteConfirmationDialog = true"
             />
           </div>
@@ -107,6 +108,10 @@ const props = defineProps({
     required: true,
   },
   revisionDisabled: {
+    type: Boolean,
+    default: false,
+  },
+  deletionDisabled: {
     type: Boolean,
     default: false,
   },
