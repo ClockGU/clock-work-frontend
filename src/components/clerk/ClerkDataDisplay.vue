@@ -77,6 +77,7 @@ const props = defineProps({
 const emit = defineEmits(['close', 'refresh', 'approve']);
 const store = useStore();
 const { t } = useI18n();
+const isApproving = ref(false);
 
 const showRevisionDialog = ref(false);
 
@@ -89,11 +90,16 @@ const disabledApproveButton = computed(
 
 const disabledRevisionButton = computed(
   () =>
-    !props.petition || props.petition.status !== PETITION_STATUS.CLERK_ACTION
+    !props.petition || props.petition.status !== PETITION_STATUS.CLERK_ACTION || isApproving.value
 );
 
 const approve = () => {
+  try{
+    isApproving.value = true;
   if (props.petition?.id) emit('approve', props.petition.id);
+  } finally {
+    isApproving.value = false;
+  }
 };
 
 const handleRefresh = (payload) => {
