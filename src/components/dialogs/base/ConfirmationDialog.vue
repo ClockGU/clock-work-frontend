@@ -12,7 +12,13 @@
 
     <v-card>
       <div class="d-flex justify-end pa-2">
-        <v-btn icon variant="text" class="ma-0" @click="close">
+        <v-btn
+          icon
+          variant="text"
+          class="ma-0"
+          :disabled="isHandling"
+          @click="close"
+        >
           <v-icon>{{ icons.mdiClose }}</v-icon>
         </v-btn>
       </div>
@@ -28,6 +34,7 @@
           color="grey-darken-1"
           variant="elevated"
           class="mx-2 mt-2"
+          :disabled="isHandling"
           @click="close"
         >
           {{ t('actions.cancel') }}
@@ -38,8 +45,12 @@
           variant="elevated"
           class="mx-2 mt-2"
           :disabled="isActionDisabled"
+          :loading="isHandling"
           @click="handleAction"
         >
+          <template #loader>
+            <ClockWorkLoader height="32" width="32"></ClockWorkLoader>
+          </template>
           {{ computedActionText }}
         </v-btn>
       </v-card-actions>
@@ -51,6 +62,7 @@
 import { mdiClose } from '@mdi/js';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import ClockWorkLoader from '@/icons/ClockWorkLoader.vue';
 
 const { t } = useI18n();
 
@@ -91,6 +103,7 @@ const model = defineModel({
 
 const remainingMs = ref(0);
 let intervalId = null;
+const isHandling = ref(false);
 
 const clearTimer = () => {
   if (intervalId) {
@@ -139,8 +152,13 @@ const computedActionText = computed(() => {
 
 const close = () => (model.value = false);
 
-const handleAction = () => {
-  if (isActionDisabled.value) return;
-  return props.action();
+const handleAction = async () => {
+  if (isActionDisabled.value || isHandling.value) return;
+  isHandling.value = true;
+  try {
+    await props.action();
+  } finally {
+    isHandling.value = false;
+  }
 };
 </script>
