@@ -127,7 +127,6 @@ const { t } = useI18n();
 const route = useRoute();
 const store = useStore();
 
-const petitionId = route.query.petition_id;
 const signature = route.query.signature;
 const budgetPositionId = route.query.budget_position_id;
 
@@ -156,7 +155,7 @@ const fetchPetition = async () => {
     isLoading.value = true;
     actionCompleted.value = false;
     const response = await ContentApiService.get(
-      `/approver/petitions/${petitionId}/${signature}/${budgetPositionId}`
+      `/approver/${budgetPositionId}/${signature}`
     );
     petition.value = new Petition(response.data);
   } catch (err) {
@@ -176,7 +175,7 @@ const handleApproval = async () => {
   try {
     isLoading.value = true;
     await ContentApiService.patch(
-      `/approver/petitions/${petitionId}/${signature}/${budgetPositionId}`,
+      `/approver/${budgetPositionId}/${signature}`,
       {
         budget_position_approved: true,
       }
@@ -203,7 +202,7 @@ const handleRejection = async () => {
   try {
     isLoading.value = true;
     await ContentApiService.patch(
-      `/approver/petitions/${petitionId}/${signature}/${budgetPositionId}`,
+      `/approver/${budgetPositionId}/${signature}`,
       {
         budget_position_approved: false,
         revision_requested: false,
