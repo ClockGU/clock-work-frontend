@@ -57,7 +57,7 @@ const routes = [
       const signature = to.query.signature;
       const budgetPositionId = to.query.budget_position_id;
 
-      if ( !signature || !budgetPositionId) {
+      if (!signature || !budgetPositionId) {
         loginErrorHandler.setLoginError(
           t('errors.approverView.missingSignature')
         );
