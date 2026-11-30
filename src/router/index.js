@@ -53,11 +53,11 @@ const routes = [
     meta: { isPublic: true },
     beforeEnter: (to) => {
       // Require signature params on entry
-      const petitionId = to.query.petition_id;
+
       const signature = to.query.signature;
       const budgetPositionId = to.query.budget_position_id;
 
-      if (!petitionId || !signature || !budgetPositionId) {
+      if (!signature || !budgetPositionId) {
         loginErrorHandler.setLoginError(
           t('errors.approverView.missingSignature')
         );

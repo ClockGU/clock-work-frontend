@@ -177,7 +177,7 @@ const handleClerkRevision = async () => {
 };
 
 const handleApproverRevision = async () => {
-  const apiEndpoint = `/approver/petitions/${route.query.petition_id}/${route.query.signature}/${route.query.budget_position_id}`;
+  const apiEndpoint = `/approver/${route.query.budget_position_id}/${route.query.signature}`;
   const apiData = {
     message: reportText.value,
     budget_position_approved: false,
