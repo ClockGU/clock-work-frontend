@@ -235,22 +235,25 @@ const handleStudentRevision = async () => {
 };
 const handleRevision = async () => {
   saving.value = true;
-  if (isApprover.value) {
-    await handleApproverRevision();
-  } else if (isClerk.value) {
-    await handleClerkRevision();
-  } else if (isStudent.value) {
-    await handleStudentRevision();
-  } else {
-    store.dispatch('snackbar/setErrorSnacks', {
-      message: t('errors.PetitionRevisionDialog.unhandledRole'),
-    });
+  try {
+    if (isApprover.value) {
+      await handleApproverRevision();
+    } else if (isClerk.value) {
+      await handleClerkRevision();
+    } else if (isStudent.value) {
+      await handleStudentRevision();
+    } else {
+      store.dispatch('snackbar/setErrorSnacks', {
+        message: t('errors.PetitionRevisionDialog.unhandledRole'),
+      });
+    }
+  } finally {
+    reportSubject.value = '';
+    reportText.value = '';
+    saving.value = false;
+    emit('close');
+    emit('refresh', { type: 'update', data: props.petition });
   }
-  reportSubject.value = '';
-  reportText.value = '';
-  saving.value = false;
-  emit('close');
-  emit('refresh', { type: 'update', data: props.petition });
 };
 </script>
 
