@@ -83,7 +83,8 @@
               color="error"
               size="large"
               class="px-5"
-              :disabled="isStudentActionDisabled"
+              :disabled="isStudentActionDisabled || isHandling.accept"
+              :loading="isHandling.decline"
               :aria-label="$t('actions.decline')"
               @click="handleDeclination"
             >
@@ -103,7 +104,8 @@
               color="success"
               size="large"
               class="px-5"
-              :disabled="isStudentActionDisabled"
+              :disabled="isStudentActionDisabled || isHandling.decline"
+              :loading="isHandling.accept"
               :aria-label="$t('actions.accept')"
               @click="handleAcceptance"
             >
@@ -166,6 +168,7 @@ const employmentData = ref(null);
 const isLoadingEmployeeData = ref(false);
 const isLoadingDocumentData = ref(false);
 const isLoadingPrevEmploymentData = ref(false);
+const isHandling = ref({ accept: false, decline: false });
 
 const buttonLabel = computed(() => {
   return isSupervisor.value
@@ -297,6 +300,7 @@ const fetchStudentData = async () => {
 
 const handleDeclination = async () => {
   try {
+    isHandling.value.decline = true;
     await ContentApiService.patch(
       `/students/petitions/${props.selectedPetition.id}/student-action`,
       { approved: false }
@@ -321,11 +325,14 @@ const handleDeclination = async () => {
         });
       }
     }
+  } finally {
+    isHandling.value.decline = false;
   }
 };
 
 const handleAcceptance = async () => {
   try {
+    isHandling.value.accept = true;
     await ContentApiService.patch(
       `/students/petitions/${props.selectedPetition.id}/student-action`,
       { approved: true }
@@ -350,6 +357,8 @@ const handleAcceptance = async () => {
         });
       }
     }
+  } finally {
+    isHandling.value.accept = false;
   }
 };
 
