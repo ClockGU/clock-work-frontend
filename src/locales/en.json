@@ -225,19 +225,27 @@
     "budgetApprover": "Budget Approver Email",
     "budgetPositionApproved": " Budget Position Approved",
     "percentage": "Percentage",
-    "timeExceCourse": "Minimum Contract Term Deviation (less than 10 h/week or 40 h/month)",
-    "timeExceReasonStudentWish": "Students wish",
-    "timeExceReasonStudentCourse": "Scope of course",
     "timeExceName": "Description",
-    "timeExceStart": "Deviation from",
-    "timeExceEnd": "Deviation until",
-    "timeExecActualTime": "Course hours (h/month)",
-    "durationExceCourse": "Minimum Hours Deviation",
+    "timeExceTime": "Time",
     "durationExceName": "Description",
     "durationExceStart": "Deviation from",
     "durationExceEnd": "Deviation until",
     "durationException": "Deviation",
-    "exceptions": "Exceptions"
+    "exceptions": "Exceptions",
+    "timeExce": {
+      "timeExceCourse": "Minimum hours exception",
+      "timeExceStudent": "Minimum hours exception"
+    },
+    "durationExce": {
+      "durationExceCourse": "Minimum contract term exception",
+      "durationExceStudent": "Minimum contract term exception"
+    },
+    "exceptionReasons": {
+      "timeExceCourse": "Course",
+      "timeExceStudent": "Student",
+      "durationExceCourse": "Course",
+      "durationExceStudent": "Student"
+    }
   },
   "petitionDataDisplay": {
     "title": "petition Data Display"

@@ -80,26 +80,18 @@ const tableRows = computed(() => {
     'eos_number',
     'ba_degree',
     'status',
-    'time_exce_name',
-    'time_exce_start',
-    'time_exce_end',
-    'duration_exce_name',
-    'duration_exce_start',
-    'duration_exce_end',
   ];
   // Process regular fields based on the defined order
   fieldOrder.forEach((key) => {
     if (key in p) {
-      // Logic for time_exce and duration_exce
-      if (key.startsWith('time_exce_') && ! (p.time_exce_course || p.time_exce_student)) return;
-      if (key.startsWith('duration_exce_') && !(p.duration_exce_course || p.duration_exce_student)) return;
-
       rows.push({
         key: t(`petition.${formatKey(key)}`),
         value: p[key],
       });
     }
   });
+
+  rows.push(...exceptionRows(p))
 
   // don't show budget positions related data for student
   if (!isStudent.value) {
@@ -127,4 +119,51 @@ const tableRows = computed(() => {
   }
   return rows;
 });
+
+function exceptionRows(petition) {
+  const timeExceFields = ['time_exce_name', 'time_exce_time'];
+  const durationExceFields = [
+    'duration_exce_course',
+    'duration_exce_student',
+    'duration_exce_name',
+    'duration_exce_start',
+    'duration_exce_end',
+  ];
+  let rows = [];
+
+  // Handle time exception
+  // Logic for time_exce and duration_exce
+  if (petition.time_exce_course || petition.time_exce_student) {
+    const reason = petition.time_exce_course
+      ? 'time_exce_course'
+      : 'time_exce_student';
+    rows.push({
+      key: t(`petition.timeExce.${formatKey(reason)}`),
+      value: t(`petition.exceptionReasons.${formatKey(reason)}`),
+    });
+    timeExceFields.forEach((key) => {
+      rows.push({
+        key: t(`petition.${formatKey(key)}`),
+        value: petition[key],
+      });
+    });
+  }
+
+  if (petition.duration_exce_course || petition.duration_exce_student) {
+    const reason = petition.duration_exce_course
+      ? 'duration_exce_course'
+      : 'duration_exce_student';
+    rows.push({
+      key: t(`petition.durationExce.${formatKey(reason)}`),
+      value: t(`petition.exceptionReasons.${formatKey(reason)}`),
+    });
+    durationExceFields.forEach((key) => {
+      rows.push({
+        key: t(`petition.${formatKey(key)}`),
+        value: petition[key],
+      });
+    });
+  }
+  return rows;
+}
 </script>
