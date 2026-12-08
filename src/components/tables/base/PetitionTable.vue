@@ -123,8 +123,6 @@ const tableRows = computed(() => {
 function exceptionRows(petition) {
   const timeExceFields = ['time_exce_name', 'time_exce_time'];
   const durationExceFields = [
-    'duration_exce_course',
-    'duration_exce_student',
     'duration_exce_name',
     'duration_exce_start',
     'duration_exce_end',
