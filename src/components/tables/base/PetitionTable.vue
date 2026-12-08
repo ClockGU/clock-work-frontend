@@ -91,7 +91,7 @@ const tableRows = computed(() => {
     }
   });
 
-  rows.push(...exceptionRows(p))
+  rows.push(...exceptionRows(p));
 
   // don't show budget positions related data for student
   if (!isStudent.value) {
@@ -140,11 +140,13 @@ function exceptionRows(petition) {
     rows.push({
       key: t(`petition.timeExce.${formatKey(reason)}`),
       value: t(`petition.exceptionReasons.${formatKey(reason)}`),
+      bgColorClass: 'bg-amber-lighten-2',
     });
     timeExceFields.forEach((key) => {
       rows.push({
         key: t(`petition.${formatKey(key)}`),
         value: petition[key],
+        bgColorClass: 'bg-amber-lighten-2',
       });
     });
   }
@@ -156,14 +158,17 @@ function exceptionRows(petition) {
     rows.push({
       key: t(`petition.durationExce.${formatKey(reason)}`),
       value: t(`petition.exceptionReasons.${formatKey(reason)}`),
+      bgColorClass: 'bg-amber-lighten-2',
     });
     durationExceFields.forEach((key) => {
       rows.push({
         key: t(`petition.${formatKey(key)}`),
         value: petition[key],
+        bgColorClass: 'bg-amber-lighten-2',
       });
     });
   }
   return rows;
 }
 </script>
+<style scoped></style>
