@@ -26,6 +26,7 @@
         <tr
           v-for="(row, index) in rows"
           :key="index"
+          :class="[row.bgColorClass, { 'row--colored': row.bgColorClass }]"
           role="row"
           tabindex="0"
           :style="{ display: row.hide ? 'none' : undefined }"
@@ -56,6 +57,11 @@ const props = defineProps({
   rows: {
     type: Array,
     required: true,
+    validator: (rows) =>
+      rows.every(
+        (r) =>
+          r.bgColorClass === undefined || typeof r.bgColorClass === 'string'
+      ),
   },
   tableTitle: {
     type: String,
@@ -107,5 +113,8 @@ const headerValue = computed(
 }
 .value-cell {
   background-color: #ffffff;
+}
+.row--colored > td {
+  background-color: inherit;
 }
 </style>
