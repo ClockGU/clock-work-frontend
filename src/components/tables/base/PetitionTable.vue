@@ -138,13 +138,13 @@ function exceptionRows(petition) {
     rows.push({
       key: t(`petition.timeExce.${formatKey(reason)}`),
       value: t(`petition.exceptionReasons.${formatKey(reason)}`),
-      bgColorClass: 'bg-amber-lighten-2',
+      bgColorClass: 'bg-amber-lighten-3',
     });
     timeExceFields.forEach((key) => {
       rows.push({
         key: t(`petition.${formatKey(key)}`),
         value: petition[key],
-        bgColorClass: 'bg-amber-lighten-2',
+        bgColorClass: 'bg-amber-lighten-3',
       });
     });
   }
@@ -156,13 +156,13 @@ function exceptionRows(petition) {
     rows.push({
       key: t(`petition.durationExce.${formatKey(reason)}`),
       value: t(`petition.exceptionReasons.${formatKey(reason)}`),
-      bgColorClass: 'bg-amber-lighten-2',
+      bgColorClass: 'bg-amber-lighten-3',
     });
     durationExceFields.forEach((key) => {
       rows.push({
         key: t(`petition.${formatKey(key)}`),
         value: petition[key],
-        bgColorClass: 'bg-amber-lighten-2',
+        bgColorClass: 'bg-amber-lighten-3',
       });
     });
   }
