@@ -91,8 +91,8 @@ const tableRows = computed(() => {
   fieldOrder.forEach((key) => {
     if (key in p) {
       // Logic for time_exce and duration_exce
-      if (key.startsWith('time_exce_') && !p.time_exce_course) return;
-      if (key.startsWith('duration_exce_') && !p.duration_exce_course) return;
+      if (key.startsWith('time_exce_') && ! (p.time_exce_course || p.time_exce_student)) return;
+      if (key.startsWith('duration_exce_') && !(p.duration_exce_course || p.duration_exce_student)) return;
 
       rows.push({
         key: t(`petition.${formatKey(key)}`),
