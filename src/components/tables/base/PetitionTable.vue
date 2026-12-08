@@ -98,21 +98,27 @@ const tableRows = computed(() => {
     // Process the nested budget_positions array
     if (p.budget_positions && Array.isArray(p.budget_positions)) {
       p.budget_positions.forEach((position, index) => {
+        const bgColorClass =
+          index % 2 ? 'bg-primary-lighten-3' : 'bg-primary-lighten-4';
         rows.push({
           key: `${t('petition.budgetPosition', 'Budget Position')} ${index + 1}`,
           value: position.budget_position,
+          bgColorClass: bgColorClass,
         });
         rows.push({
           key: `${t('petition.budgetApprover', 'Budget Approver')} ${index + 1}`,
           value: position.budget_approver,
+          bgColorClass: bgColorClass,
         });
         rows.push({
           key: `${t('petition.percentage', 'Percentage')} ${index + 1}`,
           value: position.percentage,
+          bgColorClass: bgColorClass,
         });
         rows.push({
           key: `${t('petition.budgetPositionApproved', 'Budget Position Approved')} ${index + 1}`,
           value: position.budget_position_approved,
+          bgColorClass: bgColorClass,
         });
       });
     }
