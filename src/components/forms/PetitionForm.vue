@@ -74,7 +74,7 @@
         <label for="minutes">{{ $t('petition.hours') }}</label>
         <v-text-field
           id="minutes"
-          :value="formData.hours"
+          :model-value="formData.hours"
           type="number"
           outlined
           dense
@@ -230,9 +230,7 @@ watch(
   () => props.petition,
   (newPetition) => {
     if (newPetition) {
-      formData.value = Petition.fromBackendResponse(
-        newPetition.toBackendFormat()
-      );
+      formData.value = newPetition.toFormFormat();
     } else {
       formData.value = new Petition();
     }
