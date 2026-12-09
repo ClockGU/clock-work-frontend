@@ -22,9 +22,9 @@
           <template v-if="header.key === 'exceptions'">
             <StatusIndicator
               class="d-flex align-center justify-center"
-              :status="item.time_exce_course || item.duration_exce_course"
+              :status="petitionHasException(item)"
               :tooltip="
-                item.time_exce_course || item.duration_exce_course
+                petitionHasException(item)
                   ? $t('petitionsOverviewTable.exceptions.true')
                   : $t('petitionsOverviewTable.exceptions.false')
               "
@@ -78,7 +78,14 @@ const getAriaLabel = (item) => {
   });
   return label.trim();
 };
-
+function petitionHasException(petition) {
+  return (
+    petition.time_exce_course ||
+    petition.duration_exce_course ||
+    petition.time_exce_student ||
+    petition.duration_exce_student
+  );
+}
 const handleRowClick = (item) => {
   const isSelected = props.selectedItem && props.selectedItem.id === item.id;
   emit('row-click', isSelected ? null : item);

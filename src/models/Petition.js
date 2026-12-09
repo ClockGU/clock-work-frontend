@@ -34,7 +34,8 @@ class Petition {
     this.duration_exce_start = data.duration_exce_start || undefined;
     this.duration_exce_end = data.duration_exce_end || undefined;
 
-    this.budget_positions = data.budget_positions || [
+    // Deep-copy
+    this.budget_positions = data.budget_positions?.map((p) => ({ ...p })) || [
       {
         id: '',
         budget_position: '',
@@ -72,6 +73,14 @@ class Petition {
 
   static fromBackendResponse(data) {
     return new Petition(data);
+  }
+
+  toFormFormat() {
+    const petition = new Petition(this.toBackendFormat());
+    DATE_KEYS.forEach((key) => {
+      petition[key] = this.parseDate(this[key]);
+    });
+    return petition;
   }
 
   toBackendFormat() {

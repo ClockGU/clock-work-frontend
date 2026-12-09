@@ -226,18 +226,30 @@
     "budgetPositionApproved": "Kostenstelle genehmigt",
     "percentage": "Prozentsatz",
     "timeExceCourse": "Ausnahmen vom Mindestumfang (weniger als 10 h/Woche bzw. 40 h/Monat)",
-    "timeExceReasonStudentWish": "Wunsch der Studierenden",
+    "timeExceReasonStudentWish": "Wunsch des*der Studierenden",
     "timeExceReasonStudentCourse": "Rahmen der Veranstaltung",
-    "timeExceName": "Beschreibung",
-    "timeExceStart": "Startdatum der Abweichung",
-    "timeExceEnd": "Enddatum der Abweichung",
     "timeExecActualTime": "Zeitlicher Umfang der Veranstaltung (h/Monat)",
-    "durationExceCourse": "Abweichung von der Mindestvertragslaufzeit",
+    "timeExceName": "Beschreibung",
+    "timeExceTime": "Zeit",
     "durationExceName": "Beschreibung",
     "durationExceStart": "Startdatum der Abweichung",
     "durationExceEnd": "Enddatum der Abweichung",
     "durationException": "Ausnahmedauer",
-    "exceptions": "Ausnahmen"
+    "exceptions": "Ausnahmen",
+    "timeExce": {
+      "timeExceCourse": "Ausnahme Mindestumfang",
+      "timeExceStudent": "Ausnahme Mindestumfang"
+    },
+    "durationExce": {
+      "durationExceCourse": "Ausnahme Mindestvertragslaufzeit",
+      "durationExceStudent": "Ausnahme Mindestvertragslaufzeit"
+    },
+    "exceptionReasons": {
+      "timeExceCourse": "Veranstaltung",
+      "timeExceStudent": "Studierende*r",
+      "durationExceCourse": "Veranstaltung",
+      "durationExceStudent": "Studierende*r"
+    }
   },
   "petitionDataDisplay": {
     "title": "Anzeige der Antragsdaten"
