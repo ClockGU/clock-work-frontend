@@ -80,20 +80,10 @@ const tableRows = computed(() => {
     'eos_number',
     'ba_degree',
     'status',
-    'time_exce_name',
-    'time_exce_start',
-    'time_exce_end',
-    'duration_exce_name',
-    'duration_exce_start',
-    'duration_exce_end',
   ];
   // Process regular fields based on the defined order
   fieldOrder.forEach((key) => {
     if (key in p) {
-      // Logic for time_exce and duration_exce
-      if (key.startsWith('time_exce_') && !p.time_exce_course) return;
-      if (key.startsWith('duration_exce_') && !p.duration_exce_course) return;
-
       rows.push({
         key: t(`petition.${formatKey(key)}`),
         value: p[key],
@@ -101,30 +91,88 @@ const tableRows = computed(() => {
     }
   });
 
+  rows.push(...exceptionRows(p));
+
   // don't show budget positions related data for student
   if (!isStudent.value) {
     // Process the nested budget_positions array
     if (p.budget_positions && Array.isArray(p.budget_positions)) {
       p.budget_positions.forEach((position, index) => {
+        const bgColorClass =
+          index % 2 ? 'bg-primary-lighten-3' : 'bg-primary-lighten-4';
         rows.push({
           key: `${t('petition.budgetPosition', 'Budget Position')} ${index + 1}`,
           value: position.budget_position,
+          bgColorClass: bgColorClass,
         });
         rows.push({
           key: `${t('petition.budgetApprover', 'Budget Approver')} ${index + 1}`,
           value: position.budget_approver,
+          bgColorClass: bgColorClass,
         });
         rows.push({
           key: `${t('petition.percentage', 'Percentage')} ${index + 1}`,
           value: position.percentage,
+          bgColorClass: bgColorClass,
         });
         rows.push({
           key: `${t('petition.budgetPositionApproved', 'Budget Position Approved')} ${index + 1}`,
           value: position.budget_position_approved,
+          bgColorClass: bgColorClass,
         });
       });
     }
   }
   return rows;
 });
+
+function exceptionRows(petition) {
+  const timeExceFields = ['time_exce_name', 'time_exce_time'];
+  const durationExceFields = [
+    'duration_exce_name',
+    'duration_exce_start',
+    'duration_exce_end',
+  ];
+  let rows = [];
+
+  // Handle time exception
+  // Logic for time_exce and duration_exce
+  if (petition.time_exce_course || petition.time_exce_student) {
+    const reason = petition.time_exce_course
+      ? 'time_exce_course'
+      : 'time_exce_student';
+    rows.push({
+      key: t(`petition.timeExce.${formatKey(reason)}`),
+      value: t(`petition.exceptionReasons.${formatKey(reason)}`),
+      bgColorClass: 'bg-amber-lighten-3',
+    });
+    timeExceFields.forEach((key) => {
+      rows.push({
+        key: t(`petition.${formatKey(key)}`),
+        value: petition[key],
+        bgColorClass: 'bg-amber-lighten-3',
+      });
+    });
+  }
+
+  if (petition.duration_exce_course || petition.duration_exce_student) {
+    const reason = petition.duration_exce_course
+      ? 'duration_exce_course'
+      : 'duration_exce_student';
+    rows.push({
+      key: t(`petition.durationExce.${formatKey(reason)}`),
+      value: t(`petition.exceptionReasons.${formatKey(reason)}`),
+      bgColorClass: 'bg-amber-lighten-3',
+    });
+    durationExceFields.forEach((key) => {
+      rows.push({
+        key: t(`petition.${formatKey(key)}`),
+        value: petition[key],
+        bgColorClass: 'bg-amber-lighten-3',
+      });
+    });
+  }
+  return rows;
+}
 </script>
+<style scoped></style>
