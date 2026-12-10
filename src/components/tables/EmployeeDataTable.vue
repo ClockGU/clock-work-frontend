@@ -104,6 +104,7 @@ const tableRows = computed(() => {
     'telephone_number',
     'address',
     'postal_code',
+    'city',
     'nationality',
     'single',
     'health_insurance',
