@@ -166,6 +166,7 @@
     "cityOfBirth": "City of Birth",
     "address": "Address",
     "postalCode": "Postal Code",
+    "city": "City",
     "nationality": "Nationality",
     "telephoneNumber": "Telephone Number",
     "healthInsurance": "Health Insurance",

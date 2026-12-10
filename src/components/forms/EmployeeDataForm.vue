@@ -112,6 +112,19 @@
       </v-col>
 
       <v-col cols="12" md="6">
+        <label for="city">{{ $t('employeeData.city') }}</label>
+        <v-text-field
+          id="city"
+          v-model="formData.city"
+          outlined
+          dense
+          :prepend-icon="icons.mdiCity"
+          :aria-label="$t('employeeData.city')"
+          :rules="[requiredRule]"
+        />
+      </v-col>
+
+      <v-col cols="12" md="6">
         <NationalitySelectField
           v-model="formData.nationality"
           input-id="nationality"

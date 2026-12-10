@@ -14,6 +14,7 @@ class EmployeeData {
     this.city_of_birth = data.city_of_birth || '';
     this.address = data.address || '';
     this.postal_code = data.postal_code || '';
+    this.city = data.city || '';
     this.single = data.single ?? true;
     this.nationality = normalizeNationality(data.nationality);
     this.telephone_number = data.telephone_number || '';
