@@ -112,6 +112,19 @@
       </v-col>
 
       <v-col cols="12" md="6">
+        <label for="city">{{ $t('employeeData.city') }}</label>
+        <v-text-field
+          id="city"
+          v-model="formData.city"
+          outlined
+          dense
+          :prepend-icon="icons.mdiCity"
+          :aria-label="$t('employeeData.city')"
+          :rules="[requiredRule]"
+        />
+      </v-col>
+
+      <v-col cols="12" md="6">
         <NationalitySelectField
           v-model="formData.nationality"
           input-id="nationality"
@@ -165,10 +178,10 @@
 
       <v-col cols="12">
         <v-checkbox
-          id="married"
-          v-model="formData.married"
-          :label="$t('employeeData.married')"
-          :aria-label="$t('employeeData.married')"
+          id="single"
+          v-model="formData.single"
+          :label="$t('employeeData.single')"
+          :aria-label="$t('employeeData.single')"
         />
       </v-col>
     </v-row>
