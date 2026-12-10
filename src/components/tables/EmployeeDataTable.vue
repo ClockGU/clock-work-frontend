@@ -105,7 +105,7 @@ const tableRows = computed(() => {
     'address',
     'postal_code',
     'nationality',
-    'married',
+    'single',
     'health_insurance',
     'previously_employeed',
     'prev_emp_duration',
