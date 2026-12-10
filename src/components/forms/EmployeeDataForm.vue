@@ -165,10 +165,10 @@
 
       <v-col cols="12">
         <v-checkbox
-          id="married"
-          v-model="formData.married"
-          :label="$t('employeeData.married')"
-          :aria-label="$t('employeeData.married')"
+          id="single"
+          v-model="formData.single"
+          :label="$t('employeeData.single')"
+          :aria-label="$t('employeeData.single')"
         />
       </v-col>
     </v-row>
