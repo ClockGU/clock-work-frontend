@@ -89,6 +89,8 @@ const connectWebSocket = () => {
 };
 
 async function fetchEmployeeData(petitions) {
+  const batchSize = 5;
+  let cnt = 1;
   await Promise.all(
     petitions.map(async (p) => {
       if (p.status === PETITION_STATUS.COMPLETED) return;
@@ -98,6 +100,11 @@ async function fetchEmployeeData(petitions) {
         .finally(() => {
           p.loading = false;
         });
+      if (cnt > batchSize) {
+        cnt = 0;
+        await new Promise((res) => setTimeout(res, 3000));
+      }
+      cnt += 1;
     })
   );
 }
