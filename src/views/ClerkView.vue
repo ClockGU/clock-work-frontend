@@ -35,7 +35,7 @@ import Petition from '@/models/Petition';
 import ContentApiService from '@/services/contentApiService';
 import ClerkDataDisplay from '@/components/clerk/ClerkDataDisplay.vue';
 import ClerkPetitionTable from '@/components/tables/ClerkPetitionTable.vue';
-import EmployeeData from '@/models/EmployeeData';
+import { loadEmployeeData } from '@/services/employeeDataLoader';
 import { PETITION_STATUS } from '@/utils/statusUtils';
 
 const store = useStore();
@@ -102,25 +102,6 @@ async function fetchEmployeeData(list) {
     const batch = toFetch.slice(i, i + EMPLOYEE_DATA_BATCH_SIZE);
     await Promise.all(batch.map(loadEmployeeData));
     await new Promise((res) => setTimeout(res, 3000));
-  }
-}
-
-async function loadEmployeeData(petition) {
-  petition.loading = true;
-  petition.employee_data_error = false;
-  try {
-    const resp = await ContentApiService.get(
-      `/employees/${petition.student_username}`
-    );
-    petition.employee_data = new EmployeeData(resp.data);
-  } catch (error) {
-    petition.employee_data_error = true;
-    console.error(
-      `Error loading employee data for petition ${petition.id}:`,
-      error
-    );
-  } finally {
-    petition.loading = false;
   }
 }
 

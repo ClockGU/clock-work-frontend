@@ -30,11 +30,10 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
-import ContentApiService from '@/services/contentApiService';
+import { computed, watch } from 'vue';
 import EmployeeDataTable from '../tables/EmployeeDataTable.vue';
 import PetitionTableWithActions from '../tables/PetitionTableWithActions.vue';
-import EmployeeData from '@/models/EmployeeData';
+import { loadEmployeeData } from '@/services/employeeDataLoader';
 const props = defineProps({
   petition: {
     type: [Object, null],
@@ -47,35 +46,16 @@ const props = defineProps({
 });
 const emit = defineEmits(['close', 'refresh']);
 
-const employeeData = ref(null);
+// Employee data lives on the petition itself, shared with the petitions table
+const employeeData = computed(() => props.petition?.employee_data ?? null);
 
-const fetchEmployeeData = async (student_username) => {
-  try {
-    const response = await ContentApiService.get(
-      `/employees/${student_username}`
-    );
-    if (props.petition?.student_username !== student_username) return;
-    employeeData.value = new EmployeeData(response.data);
-  } catch (error) {
-    if (props.petition?.student_username !== student_username) return;
-    employeeData.value = null;
-    console.error('Error fetching employee data:', error);
-  }
-};
 const handleRefresh = (payload) => {
   emit('refresh', payload);
 };
 watch(
   () => props.petition,
-  (newPetition) => {
-    if (!newPetition) {
-      employeeData.value = null;
-    } else if (newPetition.employee_data) {
-      employeeData.value = newPetition.employee_data;
-    } else {
-      employeeData.value = null;
-      fetchEmployeeData(newPetition.student_username);
-    }
+  (petition) => {
+    if (petition) loadEmployeeData(petition);
   },
   { immediate: true }
 );
