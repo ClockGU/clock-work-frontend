@@ -89,6 +89,7 @@ const connectWebSocket = () => {
 };
 
 const EMPLOYEE_DATA_BATCH_SIZE = 5;
+const BATCH_TIMEOUT_MS = 3000;
 let employeeDataFetchRun = 0;
 
 async function fetchEmployeeData(list) {
@@ -101,7 +102,7 @@ async function fetchEmployeeData(list) {
 
     const batch = toFetch.slice(i, i + EMPLOYEE_DATA_BATCH_SIZE);
     await Promise.all(batch.map(loadEmployeeData));
-    await new Promise((res) => setTimeout(res, 3000));
+    await new Promise((res) => setTimeout(res, BATCH_TIMEOUT_MS));
   }
 }
 
