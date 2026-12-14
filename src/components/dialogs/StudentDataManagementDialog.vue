@@ -227,8 +227,8 @@ const saveEmploymentData = async () => {
     }
 
     for (const entry of prevEmployments) {
-      // strip id and user_account as we dont want it to be sent for patches
-      let { proof, id, user_account, ...fields } = entry;
+      // strip id, user_account and notGuEmployment as we don't want it to be sent for patches
+      let { proof, id, user_account, notGuEmployment, ...fields } = entry;
       fields.start = format(fields.start, 'yyyy-MM-dd');
       fields.end = format(fields.end, 'yyyy-MM-dd');
       if (!id) {
@@ -241,7 +241,7 @@ const saveEmploymentData = async () => {
         await ContentApiService.patch(`/prev_employments/${id}`, fields);
       }
 
-      if (typeof proof !== 'string') {
+      if (proof !== undefined && typeof proof !== 'string') {
         const formData = new FormData();
         formData.append('proof', proof);
         await ContentApiService.patch(
