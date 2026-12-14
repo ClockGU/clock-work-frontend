@@ -103,7 +103,7 @@ const filterName = ref('');
 const headers = computed(() => [
   { title: t('petition.supervisorMail'), key: 'supervisor_mail' },
   { title: t('petition.studentMail'), key: 'student_mail' },
-  { title: "Last name", key: 'employee_data' },
+  { title: 'Last name', key: 'employee_data' },
   { title: t('petition.status'), key: 'status' },
   { title: t('petition.startDate'), key: 'start_date' },
   { title: t('petition.endDate'), key: 'end_date' },
