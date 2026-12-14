@@ -34,6 +34,7 @@ import { ref, watch } from 'vue';
 import ContentApiService from '@/services/contentApiService';
 import EmployeeDataTable from '../tables/EmployeeDataTable.vue';
 import PetitionTableWithActions from '../tables/PetitionTableWithActions.vue';
+import EmployeeData from '@/models/EmployeeData';
 const props = defineProps({
   petition: {
     type: [Object, null],
@@ -46,16 +47,18 @@ const props = defineProps({
 });
 const emit = defineEmits(['close', 'refresh']);
 
-const employeeData = ref({});
+const employeeData = ref(null);
 
 const fetchEmployeeData = async (student_username) => {
   try {
     const response = await ContentApiService.get(
       `/employees/${student_username}`
     );
-    employeeData.value = response.data;
+    if (props.petition?.student_username !== student_username) return;
+    employeeData.value = new EmployeeData(response.data);
   } catch (error) {
-    employeeData.value = {};
+    if (props.petition?.student_username !== student_username) return;
+    employeeData.value = null;
     console.error('Error fetching employee data:', error);
   }
 };
@@ -65,10 +68,13 @@ const handleRefresh = (payload) => {
 watch(
   () => props.petition,
   (newPetition) => {
-    if (newPetition) {
-      fetchEmployeeData(newPetition.student_username);
+    if (!newPetition) {
+      employeeData.value = null;
+    } else if (newPetition.employee_data) {
+      employeeData.value = newPetition.employee_data;
     } else {
-      employeeData.value = {};
+      employeeData.value = null;
+      fetchEmployeeData(newPetition.student_username);
     }
   },
   { immediate: true }
