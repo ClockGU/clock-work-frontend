@@ -36,6 +36,7 @@ class Petition {
 
     this.employee_data = undefined;
     this.loading = false;
+    this.employee_data_error = false;
 
     // Deep-copy
     this.budget_positions = data.budget_positions?.map((p) => ({ ...p })) || [
@@ -87,7 +88,10 @@ class Petition {
   }
 
   toBackendFormat() {
-    const formattedData = { ...this };
+    // Client-side UI state, never sent to the backend
+    // eslint-disable-next-line no-unused-vars
+    const { employee_data, loading, employee_data_error, ...formattedData } =
+      this;
 
     DATE_KEYS.forEach((key) => {
       const d = this.parseDate(formattedData[key]);

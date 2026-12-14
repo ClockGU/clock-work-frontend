@@ -75,7 +75,7 @@ const connectWebSocket = () => {
     ) {
       const incomingPetitions = message.data.map((item) => new Petition(item));
       petitions.value = incomingPetitions;
-      fetchEmployeeData(petitions.value);
+      void fetchEmployeeData(petitions.value);
     }
   };
 
@@ -88,25 +88,40 @@ const connectWebSocket = () => {
   };
 };
 
-async function fetchEmployeeData(petitions) {
-  const batchSize = 5;
-  let cnt = 1;
-  await Promise.all(
-    petitions.map(async (p) => {
-      if (p.status === PETITION_STATUS.COMPLETED) return;
-      p.loading = true;
-      ContentApiService.get(`/employees/${p.student_username}`)
-        .then((resp) => (p.employee_data = new EmployeeData(resp.data)))
-        .finally(() => {
-          p.loading = false;
-        });
-      if (cnt > batchSize) {
-        cnt = 0;
-        await new Promise((res) => setTimeout(res, 3000));
-      }
-      cnt += 1;
-    })
-  );
+const EMPLOYEE_DATA_BATCH_SIZE = 5;
+let employeeDataFetchRun = 0;
+
+async function fetchEmployeeData(list) {
+  const run = ++employeeDataFetchRun;
+  const toFetch = list.filter((p) => p.status !== PETITION_STATUS.COMPLETED);
+  toFetch.forEach((p) => (p.loading = true));
+
+  for (let i = 0; i < toFetch.length; i += EMPLOYEE_DATA_BATCH_SIZE) {
+    if (run !== employeeDataFetchRun) return;
+
+    const batch = toFetch.slice(i, i + EMPLOYEE_DATA_BATCH_SIZE);
+    await Promise.all(batch.map(loadEmployeeData));
+    await new Promise((res) => setTimeout(res, 3000));
+  }
+}
+
+async function loadEmployeeData(petition) {
+  petition.loading = true;
+  petition.employee_data_error = false;
+  try {
+    const resp = await ContentApiService.get(
+      `/employees/${petition.student_username}`
+    );
+    petition.employee_data = new EmployeeData(resp.data);
+  } catch (error) {
+    petition.employee_data_error = true;
+    console.error(
+      `Error loading employee data for petition ${petition.id}:`,
+      error
+    );
+  } finally {
+    petition.loading = false;
+  }
 }
 
 const disconnectWebSocket = () => {

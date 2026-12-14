@@ -114,6 +114,7 @@
     }
   },
   "petitionsOverviewTable": {
+    "employeeDataError": "Personaldaten konnten nicht geladen werden",
     "title": "Übersichtstabelle",
     "noPetitions": "Derzeit sind keine Anträge verfügbar.",
     "exceptions": {

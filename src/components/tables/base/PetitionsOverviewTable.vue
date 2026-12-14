@@ -36,13 +36,25 @@
             </span>
           </template>
           <template v-else-if="header.key === 'employee_data'">
-            <v-progress-circular
-              v-if="item['loading']"
-              :indeterminate="item['loading']"
-            ></v-progress-circular>
-            <span v-if="item[header.key]">{{
-              item[header.key].last_name
-            }}</span>
+            <v-progress-circular v-if="item.loading" indeterminate size="16" />
+            <span v-else-if="item.employee_data">
+              {{ item.employee_data.last_name }}
+            </span>
+            <v-tooltip
+              v-else-if="item.employee_data_error"
+              :text="$t('petitionsOverviewTable.employeeDataError')"
+              location="end"
+            >
+              <template #activator="{ props: tooltipProps }">
+                <v-icon
+                  v-bind="tooltipProps"
+                  :icon="icons.mdiAlertCircleOutline"
+                  color="error"
+                  size="small"
+                />
+              </template>
+            </v-tooltip>
+            <span v-else>–</span>
           </template>
           <template v-else-if="header.key === 'status'">
             <PetitionStatusIcon :status="item.status" />
@@ -61,6 +73,9 @@ import PetitionStatusIcon from '@/components/ui/PetitionStatusIcon.vue';
 import StatusIndicator from '@/components/ui/StatusIndicator.vue';
 import Petition from '@/models/Petition';
 import { formatToTableValue } from '@/utils/formatting';
+import { mdiAlertCircleOutline } from '@mdi/js';
+
+const icons = { mdiAlertCircleOutline };
 
 const props = defineProps({
   headers: {
