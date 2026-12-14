@@ -46,7 +46,6 @@ const props = defineProps({
 });
 const emit = defineEmits(['close', 'refresh']);
 
-// Employee data lives on the petition itself, shared with the petitions table
 const employeeData = computed(() => props.petition?.employee_data ?? null);
 
 const handleRefresh = (payload) => {

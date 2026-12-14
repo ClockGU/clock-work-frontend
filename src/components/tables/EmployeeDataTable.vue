@@ -36,7 +36,6 @@ const props = defineProps({
 
 const { t } = useI18n();
 
-// Display order of the EmployeeData fields
 const FIELD_ORDER = [
   'first_name',
   'last_name',
@@ -63,7 +62,7 @@ async function copyToClipboard(value) {
 }
 
 /**
- * Transforms the employeeData object into a flat array of display rows.
+ * Transforms the employeeData data object into a flat array of rows.
  */
 const tableRows = computed(() => {
   const d = props.employeeData;
