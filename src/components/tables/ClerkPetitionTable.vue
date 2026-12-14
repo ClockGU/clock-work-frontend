@@ -103,6 +103,7 @@ const filterName = ref('');
 const headers = computed(() => [
   { title: t('petition.supervisorMail'), key: 'supervisor_mail' },
   { title: t('petition.studentMail'), key: 'student_mail' },
+  { title: "Last name", key: 'employee_data' },
   { title: t('petition.status'), key: 'status' },
   { title: t('petition.startDate'), key: 'start_date' },
   { title: t('petition.endDate'), key: 'end_date' },
@@ -110,7 +111,7 @@ const headers = computed(() => [
   { title: t('petition.orgUnit'), key: 'org_unit' },
   { title: t('petition.eosNumber'), key: 'eos_number' },
   { title: t('petition.baDegree'), key: 'ba_degree' },
-  { title: t('petition.exceptions'), key: 'exceptions'},
+  { title: t('petition.exceptions'), key: 'exceptions' },
 ]);
 const searchableFields = computed(() => {
   return headers.value.filter((header) =>

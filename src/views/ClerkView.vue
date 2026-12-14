@@ -35,6 +35,7 @@ import Petition from '@/models/Petition';
 import ContentApiService from '@/services/contentApiService';
 import ClerkDataDisplay from '@/components/clerk/ClerkDataDisplay.vue';
 import ClerkPetitionTable from '@/components/tables/ClerkPetitionTable.vue';
+import EmployeeData from '@/models/EmployeeData';
 
 const store = useStore();
 const { t } = useI18n();
@@ -73,6 +74,7 @@ const connectWebSocket = () => {
     ) {
       const incomingPetitions = message.data.map((item) => new Petition(item));
       petitions.value = incomingPetitions;
+      fetchEmployeeData(petitions.value);
     }
   };
 
@@ -84,6 +86,19 @@ const connectWebSocket = () => {
     log('WebSocket disconnected');
   };
 };
+
+async function fetchEmployeeData(petitions) {
+  await Promise.all(
+    petitions.map(async (p) => {
+      p.loading = true;
+      ContentApiService.get(`/employees/${p.student_username}`)
+        .then((resp) => (p.employee_data = new EmployeeData(resp.data)))
+        .finally(() => {
+          p.loading = false;
+        });
+    })
+  );
+}
 
 const disconnectWebSocket = () => {
   if (socket) {

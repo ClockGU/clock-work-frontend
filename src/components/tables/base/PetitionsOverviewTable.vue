@@ -35,6 +35,15 @@
               {{ formatToTableValue(petitionHasException(item), header.key) }}
             </span>
           </template>
+          <template v-else-if="header.key === 'employee_data'">
+            <v-progress-circular
+              v-if="item['loading']"
+              :indeterminate="item['loading']"
+            ></v-progress-circular>
+            <span v-if="item[header.key]">{{
+              item[header.key].last_name
+            }}</span>
+          </template>
           <template v-else-if="header.key === 'status'">
             <PetitionStatusIcon :status="item.status" />
           </template>

@@ -34,6 +34,9 @@ class Petition {
     this.duration_exce_start = data.duration_exce_start || undefined;
     this.duration_exce_end = data.duration_exce_end || undefined;
 
+    this.employee_data = undefined;
+    this.loading = false;
+
     // Deep-copy
     this.budget_positions = data.budget_positions?.map((p) => ({ ...p })) || [
       {
