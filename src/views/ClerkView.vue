@@ -36,6 +36,7 @@ import ContentApiService from '@/services/contentApiService';
 import ClerkDataDisplay from '@/components/clerk/ClerkDataDisplay.vue';
 import ClerkPetitionTable from '@/components/tables/ClerkPetitionTable.vue';
 import EmployeeData from '@/models/EmployeeData';
+import { PETITION_STATUS } from '@/utils/statusUtils';
 
 const store = useStore();
 const { t } = useI18n();
@@ -90,6 +91,7 @@ const connectWebSocket = () => {
 async function fetchEmployeeData(petitions) {
   await Promise.all(
     petitions.map(async (p) => {
+      if (p.status === PETITION_STATUS.COMPLETED) return;
       p.loading = true;
       ContentApiService.get(`/employees/${p.student_username}`)
         .then((resp) => (p.employee_data = new EmployeeData(resp.data)))
