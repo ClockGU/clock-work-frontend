@@ -20,23 +20,26 @@
       >
         <td v-for="header in headers" :key="header.key" role="cell">
           <template v-if="header.key === 'exceptions'">
-            <StatusIndicator
-              class="d-flex align-center justify-center"
-              :status="petitionHasException(item)"
-              :tooltip="
-                petitionHasException(item)
-                  ? $t('petitionsOverviewTable.exceptions.true')
-                  : $t('petitionsOverviewTable.exceptions.false')
-              "
-              tooltip-location="end"
-              variant="text"
-            />
+            <!--            <StatusIndicator-->
+            <!--              class="d-flex align-center justify-center"-->
+            <!--              :status="petitionHasException(item)"-->
+            <!--              :tooltip="-->
+            <!--                petitionHasException(item)-->
+            <!--                  ? $t('petitionsOverviewTable.exceptions.true')-->
+            <!--                  : $t('petitionsOverviewTable.exceptions.false')-->
+            <!--              "-->
+            <!--              tooltip-location="end"-->
+            <!--              variant="text"-->
+            <!--            />-->
+            <span>
+              {{ formatToTableValue(petitionHasException(item), header.key) }}
+            </span>
           </template>
           <template v-else-if="header.key === 'status'">
             <PetitionStatusIcon :status="item.status" />
           </template>
           <template v-else>
-            {{ item[header.key] }}
+            {{ formatToTableValue(item[header.key], header.key) }}
           </template>
         </td>
       </tr>
@@ -48,6 +51,7 @@
 import PetitionStatusIcon from '@/components/ui/PetitionStatusIcon.vue';
 import StatusIndicator from '@/components/ui/StatusIndicator.vue';
 import Petition from '@/models/Petition';
+import { formatToTableValue } from '@/utils/formatting';
 
 const props = defineProps({
   headers: {

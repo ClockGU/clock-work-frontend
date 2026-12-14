@@ -18,7 +18,7 @@
         :status="row.value"
         :tooltip-location="'right'"
       />
-      <span v-else>{{ formatValue(row.value, row.key) }}</span>
+      <span v-else>{{ formatToTableValue(row.value, row.key) }}</span>
     </template>
   </BaseDataDisplayTable>
 </template>
@@ -30,6 +30,7 @@ import { isStudent } from '@/utils/roleUtils';
 import PetitionStatusIcon from '@/components/ui/PetitionStatusIcon.vue';
 import BaseDataDisplayTable from '@/components/tables/base/DataDisplayTable.vue';
 import Petition from '@/models/Petition';
+import { formatToTableValue } from '@/utils/formatting';
 
 const props = defineProps({
   petition: {
@@ -39,17 +40,6 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
-
-// Formats various value types for display in the table.
-const formatValue = (value, key) => {
-  if (value === null || value === undefined || value === '') {
-    return '-';
-  }
-  if (typeof value === 'boolean') {
-    return value ? t('yes') : t('no');
-  }
-  return value;
-};
 
 // Converts snake_case keys to TitleCase for display.
 const formatKey = (key) => {
