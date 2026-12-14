@@ -129,6 +129,12 @@ const initDefault = () => {
   initialSnapshots.value = new Map();
 };
 
+const clearEmployerName = (entry, notGuEmployment) => {
+  if (!notGuEmployment) {
+    entry.employer_name = undefined;
+  }
+};
+
 watch(
   () => props.initialEmploymentData,
   (newData) => {
@@ -208,6 +214,7 @@ defineExpose({
         <v-checkbox
           v-model="entry.notGuEmployment"
           label="Employment not at GU?"
+          @update:model-value="clearEmployerName(entry, $event)"
         ></v-checkbox>
         <v-text-field
           v-model="entry.employer_name"
