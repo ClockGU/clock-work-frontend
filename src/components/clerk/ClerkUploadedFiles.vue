@@ -338,7 +338,9 @@ async function downloadEmployeeStudentDataPdf(studentUsername = 'student') {
 
     const blobUrl = URL.createObjectURL(res.data);
 
-    const fileName = `student_data_${studentUsername}.pdf`;
+    const fileName = res.headers['content-disposition'].match(
+      /filename\s*=\s*"?([^";]+)"?/
+    )[1];
     triggerDownload(blobUrl, fileName);
 
     setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
@@ -354,7 +356,9 @@ async function downloadPetitionDataPdf() {
 
     const blobUrl = URL.createObjectURL(res.data);
 
-    const fileName = 'petition_data.pdf';
+    const fileName = res.headers['content-disposition'].match(
+      /filename\s*=\s*"?([^";]+)"?/
+    )[1];
     triggerDownload(blobUrl, fileName);
 
     setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
