@@ -114,6 +114,7 @@
     }
   },
   "petitionsOverviewTable": {
+    "employeeDataError": "Employee data could not be loaded",
     "title": "Overview Table",
     "noPetitions": "Currently, there are no applications available.",
     "exceptions": {
