@@ -322,6 +322,15 @@ async function fetchEmployeeStudentDataPdf() {
     }
   );
 }
+async function fetchPetitionDataPdf() {
+  return ContentApiService.get(
+    `/clerk/petitions/${props.petition.id}/petition-pdf`,
+    {
+      responseType: 'blob',
+      validateStatus: (s) => s === 200,
+    }
+  );
+}
 
 async function downloadEmployeeStudentDataPdf(studentUsername = 'student') {
   try {
@@ -329,7 +338,27 @@ async function downloadEmployeeStudentDataPdf(studentUsername = 'student') {
 
     const blobUrl = URL.createObjectURL(res.data);
 
-    const fileName = `student_data_${studentUsername}.pdf`;
+    const fileName = res.headers['content-disposition'].match(
+      /filename\s*=\s*"?([^";]+)"?/
+    )[1];
+    triggerDownload(blobUrl, fileName);
+
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+  } catch (err) {
+    console.error('Employee student-data-pdf download failed:', err);
+    notifyError('errors.uploadedFilesClerk.pdfDownload');
+  }
+}
+
+async function downloadPetitionDataPdf() {
+  try {
+    const res = await fetchPetitionDataPdf();
+
+    const blobUrl = URL.createObjectURL(res.data);
+
+    const fileName = res.headers['content-disposition'].match(
+      /filename\s*=\s*"?([^";]+)"?/
+    )[1];
     triggerDownload(blobUrl, fileName);
 
     setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
@@ -352,6 +381,9 @@ async function downloadAll() {
 
     // 2) Download the extra employee document
     await downloadEmployeeStudentDataPdf(props.petition?.student_username);
+
+    // 3) Download the extra petition summary document
+    await downloadPetitionDataPdf();
   } catch (err) {
     console.error('Download all failed:', err);
     notifyError('errors.uploadedFilesClerk.pdfDownload');
