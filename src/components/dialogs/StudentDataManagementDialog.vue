@@ -25,7 +25,9 @@
                   {{ $t('studentDataManagementDialog.tabs.prevEmployments') }}
                 </h2>
                 <p>
-                  {{ $t('studentDataManagementDialog.content.prevEmployments') }}
+                  {{
+                    $t('studentDataManagementDialog.content.prevEmployments')
+                  }}
                 </p>
                 <PriorEmploymentForm
                   ref="employmentDataFormRef"

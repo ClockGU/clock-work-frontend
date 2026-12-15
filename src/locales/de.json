@@ -144,7 +144,7 @@
     "content": {
       "personal": "Hier können Sie Ihre persönlichen Informationen einsehen und bearbeiten.",
       "files": "Hier können Sie die erforderlichen Dokumente hochladen. Jedes Dokument sollte eine einzelne PDF-Seite sein.",
-      "prevEmployments" : "Vorherige Beschäftigungn bei Hochschulen"
+      "prevEmployments": "Vorherige Beschäftigungn bei Hochschulen"
     },
     "saveSuccess": "Daten erfolgreich gespeichert"
   },
