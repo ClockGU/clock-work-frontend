@@ -110,7 +110,7 @@ const headers = computed(() => [
   { title: t('petition.orgUnit'), key: 'org_unit' },
   { title: t('petition.eosNumber'), key: 'eos_number' },
   { title: t('petition.baDegree'), key: 'ba_degree' },
-  { title: t('petition.exceptions'), key: 'exceptions'},
+  { title: t('petition.exceptions'), key: 'exceptions' },
 ]);
 const searchableFields = computed(() => {
   return headers.value.filter((header) =>
