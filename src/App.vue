@@ -11,7 +11,7 @@
     <AppBar @toggle="toggleDrawer" v-if="showAppBarAndFooter" />
 
     <v-main
-      class = "bg-"
+      class="bg-"
       :style="{
         'background-color':
           currentPath === '/' ? 'rgb(var(--v-theme-primary-lighten-2))' : '',
