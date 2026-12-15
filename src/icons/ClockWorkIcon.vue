@@ -29,15 +29,19 @@ const props = defineProps({
   height: {
     type: [Number, String],
     required: false,
-    default: 110,
+    default: null,
   },
 });
+
+const toCss = (v) => (typeof v === 'number' || /^\d+$/.test(v) ? `${v}px` : v);
 </script>
 
 <template>
   <svg
-    :width="width"
-    :height="height"
+    :style="{
+      width: toCss(width),
+      height: height == null ? 'auto' : toCss(height),
+    }"
     viewBox="0 0 785 110"
     xmlns="http://www.w3.org/2000/svg"
   >
