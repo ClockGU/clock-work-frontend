@@ -101,13 +101,12 @@
         "field": "Vorherige Anstellungen",
         "value": "Daten"
       },
-      "subfields": {
-        "fields": {
-          "start": "Startdatum",
-          "end": "Enddatum",
-          "employer_name": "Arbeitgeber",
-          "proof": "Bescheinigung"
-        }
+      "fields": {
+        "start": "Startdatum",
+        "end": "Enddatum",
+        "employer_name": "Arbeitgeber",
+        "notGuEmployment": "Beschäfigung nicht an der GU ?",
+        "proof": "Bescheinigung"
       },
       "downloadBtnText": "Nachweis anzeigen",
       "entryNameStub": "Vorherige Anstellung {n}"
@@ -144,7 +143,8 @@
     },
     "content": {
       "personal": "Hier können Sie Ihre persönlichen Informationen einsehen und bearbeiten.",
-      "files": "Hier können Sie die erforderlichen Dokumente hochladen. Jedes Dokument sollte eine einzelne PDF-Seite sein."
+      "files": "Hier können Sie die erforderlichen Dokumente hochladen. Jedes Dokument sollte eine einzelne PDF-Seite sein.",
+      "prevEmployments" : "Vorherige Beschäftigungn bei Hochschulen"
     },
     "saveSuccess": "Daten erfolgreich gespeichert"
   },

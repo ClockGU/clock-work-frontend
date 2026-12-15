@@ -22,10 +22,10 @@
             <v-card>
               <v-card-text>
                 <h2 class="sr-only">
-                  {{ $t('studentDataManagementDialog.tabs.prevEmploymens') }}
+                  {{ $t('studentDataManagementDialog.tabs.prevEmployments') }}
                 </h2>
                 <p>
-                  {{ $t('studentDataManagementDialog.content.prevEmploymens') }}
+                  {{ $t('studentDataManagementDialog.content.prevEmployments') }}
                 </p>
                 <PriorEmploymentForm
                   ref="employmentDataFormRef"

@@ -201,31 +201,35 @@ defineExpose({
         <v-date-input
           v-model="entry.start"
           input-format="dd.MM.yyyy"
-          label="start"
+          :label="$t('dataDisplayTable.prevEmploymentData.fields.start')"
         ></v-date-input>
         <v-date-input
           v-model="entry.end"
           input-format="dd.MM.yyyy"
           class="my-auto"
-          label="end"
+          :label="$t('dataDisplayTable.prevEmploymentData.fields.end')"
         ></v-date-input>
       </v-col>
       <v-col cols="6">
         <v-checkbox
           v-model="entry.notGuEmployment"
-          label="Employment not at GU?"
+          :label="
+            $t('dataDisplayTable.prevEmploymentData.fields.notGuEmployment')
+          "
           @update:model-value="clearEmployerName(entry, $event)"
         ></v-checkbox>
         <v-text-field
           v-model="entry.employer_name"
           :disabled="!entry.notGuEmployment"
-          label="Employer name"
+          :label="
+            $t('dataDisplayTable.prevEmploymentData.fields.employer_name')
+          "
         ></v-text-field>
       </v-col>
       <v-col cols="12" class="d-flex">
         <v-file-input
           v-model="entry.proof"
-          label="Proof of employment"
+          :label="$t('dataDisplayTable.prevEmploymentData.fields.proof')"
           name="name"
         >
           <template v-if="typeof entry.proof === 'string'" #selection>
