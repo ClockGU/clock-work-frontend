@@ -30,10 +30,10 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
-import ContentApiService from '@/services/contentApiService';
+import { computed, watch } from 'vue';
 import EmployeeDataTable from '../tables/EmployeeDataTable.vue';
 import PetitionTableWithActions from '../tables/PetitionTableWithActions.vue';
+import { loadEmployeeData } from '@/services/employeeDataLoader';
 const props = defineProps({
   petition: {
     type: [Object, null],
@@ -46,30 +46,15 @@ const props = defineProps({
 });
 const emit = defineEmits(['close', 'refresh']);
 
-const employeeData = ref({});
+const employeeData = computed(() => props.petition?.employee_data ?? null);
 
-const fetchEmployeeData = async (student_username) => {
-  try {
-    const response = await ContentApiService.get(
-      `/employees/${student_username}`
-    );
-    employeeData.value = response.data;
-  } catch (error) {
-    employeeData.value = {};
-    console.error('Error fetching employee data:', error);
-  }
-};
 const handleRefresh = (payload) => {
   emit('refresh', payload);
 };
 watch(
   () => props.petition,
-  (newPetition) => {
-    if (newPetition) {
-      fetchEmployeeData(newPetition.student_username);
-    } else {
-      employeeData.value = {};
-    }
+  (petition) => {
+    if (petition) loadEmployeeData(petition);
   },
   { immediate: true }
 );

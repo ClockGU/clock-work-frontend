@@ -6,6 +6,7 @@ class EmployeeData {
     this.id = data.id || '';
     this.first_name = data.first_name || '';
     this.last_name = data.last_name || '';
+    this.user_email = data.user_email || '';
     this.form_of_address = data.form_of_address || '';
     this.gender = data.gender || '';
     this.date_of_birth = data.date_of_birth
@@ -55,7 +56,7 @@ class EmployeeData {
    * to conform with the backend's expected format.
    */
   toBackendFormat() {
-    const formattedData = { ...this };
+    const { user_email, ...formattedData } = this;
 
     if (formattedData.date_of_birth) {
       formattedData.date_of_birth = format(

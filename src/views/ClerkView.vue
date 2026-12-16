@@ -35,6 +35,8 @@ import Petition from '@/models/Petition';
 import ContentApiService from '@/services/contentApiService';
 import ClerkDataDisplay from '@/components/clerk/ClerkDataDisplay.vue';
 import ClerkPetitionTable from '@/components/tables/ClerkPetitionTable.vue';
+import { loadEmployeeData } from '@/services/employeeDataLoader';
+import { PETITION_STATUS } from '@/utils/statusUtils';
 
 const store = useStore();
 const { t } = useI18n();
@@ -73,6 +75,7 @@ const connectWebSocket = () => {
     ) {
       const incomingPetitions = message.data.map((item) => new Petition(item));
       petitions.value = incomingPetitions;
+      void fetchEmployeeData(petitions.value);
     }
   };
 
@@ -84,6 +87,24 @@ const connectWebSocket = () => {
     log('WebSocket disconnected');
   };
 };
+
+const EMPLOYEE_DATA_BATCH_SIZE = 5;
+const BATCH_TIMEOUT_MS = 3000;
+let employeeDataFetchRun = 0;
+
+async function fetchEmployeeData(list) {
+  const run = ++employeeDataFetchRun;
+  const toFetch = list.filter((p) => p.status !== PETITION_STATUS.COMPLETED);
+  toFetch.forEach((p) => (p.loading = true));
+
+  for (let i = 0; i < toFetch.length; i += EMPLOYEE_DATA_BATCH_SIZE) {
+    if (run !== employeeDataFetchRun) return;
+
+    const batch = toFetch.slice(i, i + EMPLOYEE_DATA_BATCH_SIZE);
+    await Promise.all(batch.map(loadEmployeeData));
+    await new Promise((res) => setTimeout(res, BATCH_TIMEOUT_MS));
+  }
+}
 
 const disconnectWebSocket = () => {
   if (socket) {

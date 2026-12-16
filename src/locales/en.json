@@ -101,19 +101,19 @@
         "field": "Previous Employment",
         "value": "Data"
       },
-      "subfields": {
-        "fields": {
-          "start": "Start date",
-          "end": "End date",
-          "employer_name": "Employer",
-          "proof": "Proof"
-        }
+      "fields": {
+        "start": "Start date",
+        "end": "End date",
+        "employer_name": "Employer",
+        "notGuEmployment": "Not GU employment ?",
+        "proof": "Proof"
       },
       "downloadBtnText": " View Proof",
       "entryNameStub": "Previous Employment {n}"
     }
   },
   "petitionsOverviewTable": {
+    "employeeDataError": "Employee data could not be loaded",
     "title": "Overview Table",
     "noPetitions": "Currently, there are no applications available.",
     "exceptions": {
@@ -143,7 +143,8 @@
     },
     "content": {
       "personal": "Here you can view and edit your personal information.",
-      "files": "Here you can upload the required files. Each document should be a single PDF page."
+      "files": "Here you can upload the required files. Each document should be a single PDF page.",
+      "prevEmployments": "Previous employments at universities"
     },
     "saveSuccess": "Data saved successfully"
   },

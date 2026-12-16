@@ -22,7 +22,7 @@ const props = defineProps({
         start: undefined,
         end: undefined,
         notGuEmployment: false,
-        employerName: undefined,
+        employer_name: undefined,
         proof: undefined,
       },
     ],
@@ -62,7 +62,7 @@ function hasEntryChanged(entry) {
     normalizedDate(entry.start) !== normalizedDate(original.start) ||
     normalizedDate(entry.end) !== normalizedDate(original.end) ||
     entry.notGuEmployment !== original.notGuEmployment ||
-    entry.employerName !== original.employerName
+    entry.employer_name !== original.employer_name
   );
 }
 
@@ -70,8 +70,7 @@ function allFieldsProvided(object) {
   return (
     object.start &&
     object.end &&
-    object.proof &&
-    (object.notGuEmployment ? !!object.employerName : true)
+    (object.notGuEmployment ? !!object.employer_name : true)
   );
 }
 
@@ -80,7 +79,7 @@ function addEntry() {
     start: undefined,
     end: undefined,
     notGuEmployment: false,
-    employerName: undefined,
+    employer_name: undefined,
     proof: undefined,
   });
 }
@@ -123,11 +122,17 @@ const initDefault = () => {
       start: undefined,
       end: undefined,
       notGuEmployment: false,
-      employerName: undefined,
+      employer_name: undefined,
       proof: undefined,
     },
   ];
   initialSnapshots.value = new Map();
+};
+
+const clearEmployerName = (entry, notGuEmployment) => {
+  if (!notGuEmployment) {
+    entry.employer_name = undefined;
+  }
 };
 
 watch(
@@ -135,7 +140,11 @@ watch(
   (newData) => {
     if (newData) {
       // clone so editing a field doesn't mutate the prop (and the snapshot below)
-      prevEmployments.value = newData.map((entry) => ({ ...entry }));
+      prevEmployments.value = newData.map((entry) => {
+        const prevEmployment = { ...entry };
+        prevEmployment.notGuEmployment = !!prevEmployment.employer_name;
+        return prevEmployment;
+      });
       hasPrevEmployment.value = true;
       initialSnapshots.value = new Map(
         prevEmployments.value
@@ -192,30 +201,35 @@ defineExpose({
         <v-date-input
           v-model="entry.start"
           input-format="dd.MM.yyyy"
-          label="start"
+          :label="$t('dataDisplayTable.prevEmploymentData.fields.start')"
         ></v-date-input>
         <v-date-input
           v-model="entry.end"
           input-format="dd.MM.yyyy"
           class="my-auto"
-          label="end"
+          :label="$t('dataDisplayTable.prevEmploymentData.fields.end')"
         ></v-date-input>
       </v-col>
       <v-col cols="6">
         <v-checkbox
           v-model="entry.notGuEmployment"
-          label="Employment not at GU?"
+          :label="
+            $t('dataDisplayTable.prevEmploymentData.fields.notGuEmployment')
+          "
+          @update:model-value="clearEmployerName(entry, $event)"
         ></v-checkbox>
         <v-text-field
-          v-model="entry.employerName"
+          v-model="entry.employer_name"
           :disabled="!entry.notGuEmployment"
-          label="Employer name"
+          :label="
+            $t('dataDisplayTable.prevEmploymentData.fields.employer_name')
+          "
         ></v-text-field>
       </v-col>
       <v-col cols="12" class="d-flex">
         <v-file-input
           v-model="entry.proof"
-          label="Proof of employment"
+          :label="$t('dataDisplayTable.prevEmploymentData.fields.proof')"
           name="name"
         >
           <template v-if="typeof entry.proof === 'string'" #selection>

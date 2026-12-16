@@ -82,7 +82,7 @@ import { filter } from 'core-js/internals/array-iteration';
 
 const icons = { mdiMagnify };
 const props = defineProps({
-  petitions: {
+  items: {
     type: Array,
     required: true,
   },
@@ -103,6 +103,7 @@ const filterName = ref('');
 const headers = computed(() => [
   { title: t('petition.supervisorMail'), key: 'supervisor_mail' },
   { title: t('petition.studentMail'), key: 'student_mail' },
+  { title: t('employeeData.lastName'), key: 'employee_data' },
   { title: t('petition.status'), key: 'status' },
   { title: t('petition.startDate'), key: 'start_date' },
   { title: t('petition.endDate'), key: 'end_date' },
@@ -110,7 +111,7 @@ const headers = computed(() => [
   { title: t('petition.orgUnit'), key: 'org_unit' },
   { title: t('petition.eosNumber'), key: 'eos_number' },
   { title: t('petition.baDegree'), key: 'ba_degree' },
-  { title: t('petition.exceptions'), key: 'exceptions', align: 'center' },
+  { title: t('petition.exceptions'), key: 'exceptions' },
 ]);
 const searchableFields = computed(() => {
   return headers.value.filter((header) =>
@@ -121,7 +122,7 @@ const searchableFields = computed(() => {
 });
 
 const filteredItems = computed(() => {
-  let itemsToFilter = Array.isArray(props.petitions) ? props.petitions : []; // 1. Filter out completed petitions if the checkbox is not checked.
+  let itemsToFilter = Array.isArray(props.items) ? props.items : []; // 1. Filter out completed petitions if the checkbox is not checked.
   if (!showCompleted.value) {
     itemsToFilter = itemsToFilter.filter(
       (item) => item.status?.toLowerCase() !== 'completed'

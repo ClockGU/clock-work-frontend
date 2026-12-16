@@ -18,7 +18,7 @@
         :status="row.value"
         :tooltip-location="'right'"
       />
-      <span v-else>{{ formatValue(row.value, row.key) }}</span>
+      <span v-else>{{ formatToTableValue(row.value, row.key) }}</span>
     </template>
   </BaseDataDisplayTable>
 </template>
@@ -30,6 +30,7 @@ import { isStudent } from '@/utils/roleUtils';
 import PetitionStatusIcon from '@/components/ui/PetitionStatusIcon.vue';
 import BaseDataDisplayTable from '@/components/tables/base/DataDisplayTable.vue';
 import Petition from '@/models/Petition';
+import { formatToTableValue, snakeToCamelCase } from '@/utils/formatting';
 
 const props = defineProps({
   petition: {
@@ -40,26 +41,6 @@ const props = defineProps({
 
 const { t } = useI18n();
 
-// Formats various value types for display in the table.
-const formatValue = (value, key) => {
-  if (value === null || value === undefined || value === '') {
-    return '-';
-  }
-  if (typeof value === 'boolean') {
-    return value ? t('yes') : t('no');
-  }
-  return value;
-};
-
-// Converts snake_case keys to TitleCase for display.
-const formatKey = (key) => {
-  return key
-    .split('_')
-    .map((word, index) =>
-      index ? word.charAt(0).toUpperCase() + word.slice(1) : word
-    )
-    .join('');
-};
 /**
  * A computed property that transforms the petition object into
  * a flat array of rows suitable for rendering in the table.
@@ -85,7 +66,7 @@ const tableRows = computed(() => {
   fieldOrder.forEach((key) => {
     if (key in p) {
       rows.push({
-        key: t(`petition.${formatKey(key)}`),
+        key: t(`petition.${snakeToCamelCase(key)}`),
         value: p[key],
       });
     }
@@ -142,13 +123,13 @@ function exceptionRows(petition) {
       ? 'time_exce_course'
       : 'time_exce_student';
     rows.push({
-      key: t(`petition.timeExce.${formatKey(reason)}`),
-      value: t(`petition.exceptionReasons.${formatKey(reason)}`),
+      key: t(`petition.timeExce.${snakeToCamelCase(reason)}`),
+      value: t(`petition.exceptionReasons.${snakeToCamelCase(reason)}`),
       bgColorClass: 'bg-amber-lighten-3',
     });
     timeExceFields.forEach((key) => {
       rows.push({
-        key: t(`petition.${formatKey(key)}`),
+        key: t(`petition.${snakeToCamelCase(key)}`),
         value: petition[key],
         bgColorClass: 'bg-amber-lighten-3',
       });
@@ -160,13 +141,13 @@ function exceptionRows(petition) {
       ? 'duration_exce_course'
       : 'duration_exce_student';
     rows.push({
-      key: t(`petition.durationExce.${formatKey(reason)}`),
-      value: t(`petition.exceptionReasons.${formatKey(reason)}`),
+      key: t(`petition.durationExce.${snakeToCamelCase(reason)}`),
+      value: t(`petition.exceptionReasons.${snakeToCamelCase(reason)}`),
       bgColorClass: 'bg-amber-lighten-3',
     });
     durationExceFields.forEach((key) => {
       rows.push({
-        key: t(`petition.${formatKey(key)}`),
+        key: t(`petition.${snakeToCamelCase(key)}`),
         value: petition[key],
         bgColorClass: 'bg-amber-lighten-3',
       });
