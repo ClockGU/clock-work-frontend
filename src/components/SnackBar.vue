@@ -11,7 +11,7 @@
       :timeout="snack.timeout"
       :style="{ 'margin-top': i * 70 + 'px' }"
     >
-      {{ snack.message }}
+      <span style="white-space: pre-line">{{ snack.message }}</span>
       <template #actions>
         <component
           :is="snack.component"
