@@ -378,7 +378,7 @@
 
     "studentData": {
       "savingData": "Error saving employee data",
-      "savingFiles": "Error saving files",
+      "savingFiles": "Error saving files:\n{error}",
       "fetchingData": "Error fetching employee data",
       "fetchingDocs": "Error fetching documents",
       "notifyingClerk": "Error notifying HR administrator about updated data"
@@ -406,6 +406,9 @@
     },
     "roles": {
       "unauthorized": "You are not authorized to access this view. Please select a valid role."
+    },
+    "employmentData": {
+      "savingFiles": "Error saving proof of previous employments:\n{error}"
     }
   },
   "approverView": {

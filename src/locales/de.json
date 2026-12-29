@@ -377,7 +377,7 @@
     },
     "studentData": {
       "savingData": "Fehler beim Speichern der persönlichen Daten",
-      "savingFiles": "Fehler beim Speichern der Dokumente",
+      "savingFiles": "Fehler beim Speichern der Dokumente:\n{error}",
       "fetchingData": "Fehler beim Abrufen der persönlichen Daten",
       "fetchingDocs": "Fehler beim Abrufen der Dokumente",
       "notifyingClerk": "Fehler beim Benachrichtigen der Sachbearbeitung"
@@ -402,6 +402,9 @@
     },
     "roles": {
       "unauthorized": "Sie sind nicht berechtigt, diese Ansicht zu öffnen. Bitte wählen Sie eine gültige Rolle aus."
+    },
+    "employmentData": {
+      "savingFiles": "Fehler beim Speichern der Nachweise früherer Beschäftigungen:\n{error}"
     }
   },
   "approverView": {
