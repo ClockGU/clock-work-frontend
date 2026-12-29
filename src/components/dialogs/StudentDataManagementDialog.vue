@@ -160,7 +160,7 @@ const saveEmployeeData = async () => {
     );
     return true; // Success
   } catch (error) {
-    console.error('Error saving employee data:', error);
+    console.error('Error saving employee data:', error.response.data.detail);
     store.dispatch('snackbar/setErrorSnacks', {
       message: t('errors.studentData.savingData'),
     });
@@ -206,7 +206,9 @@ const saveDocuments = async () => {
   } catch (error) {
     console.error('Error saving files:', error);
     store.dispatch('snackbar/setErrorSnacks', {
-      message: t('errors.studentData.savingFiles'),
+      non_field_errors: t('errors.studentData.savingFiles', {
+        error: error.message,
+      }),
     });
     return false; // Failure
   } finally {
@@ -254,9 +256,11 @@ const saveEmploymentData = async () => {
     }
     return true;
   } catch (error) {
-    console.error('Error saving files:', error);
+    console.error('Error saving files:', error.response.data.detail);
     store.dispatch('snackbar/setErrorSnacks', {
-      message: t('errors.employmentData.savingFiles'),
+      non_field_errors: t('errors.employmentData.savingFiles', {
+        error: error.response.data.detail,
+      }),
     });
     return false; // Failure
   } finally {
